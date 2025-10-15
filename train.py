@@ -17,7 +17,7 @@ from cdsegnet_autoencoder_only import (
     ReplicaPointCloudDataset,
 )
 from cdsegnet_autoencoder_only.utils import compute_metrics, update_confusion_matrix
-
+from tqdm import tqdm
 
 def parse_list(argument: Optional[str]) -> Optional[Sequence[str]]:
     if argument is None or argument.strip() == "":
@@ -252,7 +252,7 @@ def main() -> None:
     criterion = nn.CrossEntropyLoss()
 
     best_miou = 0.0
-    for epoch in range(1, config.epochs + 1):
+    for epoch in tqdm(range(1, config.epochs + 1)):
         train_stats = train_one_epoch(model, train_loader, optimizer, criterion, device)
         val_stats = evaluate(model, val_loader, criterion, device)
         scheduler.step()
