@@ -1,0 +1,5 @@
+outputs/
+test_outputs/
+cdsegnet_autoencoder_only/__pycache__
+cache_test/
+cache/

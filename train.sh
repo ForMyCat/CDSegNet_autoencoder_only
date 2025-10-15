@@ -1,0 +1,9 @@
+python train.py \
+  --data-root ../E_data/replica_dataset/preprocessed \
+  --output-dir ./outputs \
+  --cache-dir ./cache \
+  --train-scenes apartment_0,apartment_1 \
+  --val-scenes apartment_2 \
+  --epochs 50 \
+  --batch-size 4 \
+  --val-scenes apartment_2 \
